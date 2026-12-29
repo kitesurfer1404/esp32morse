@@ -64,7 +64,7 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);
 #define TONE_HZ 880
 #define DOT_LENGTH_MS 120
 
-#define ASCII_START 0x2E
+#define ASCII_START 0x21
 
 unsigned long start_t, end_t;
 String symbolBuffer = "";
@@ -86,7 +86,10 @@ struct_message txData;
 
 esp_now_peer_info_t peerInfo;
 
-static char cw_letters[][7] = {".-.-.-", "-..-.",                      // ./
+static char cw_letters[][7] = {"-.-.--", ".-..-.",                     // !"
+                              "", "", "", ".-...", ".----.",           // #$%&'
+                              "-.--.", "-.--.-", "", ".-.-.",          // ()*+
+                              "--..--", "-....-", ".-.-.-", "-..-.",   // ,-./
                               "-----", ".----", "..---", "...--",      // 0123
                               "....-", ".....", "-....", "--...",      // 4567
                               "---..", "----.", "---...", "-.-.-.",    // 89:;
@@ -97,7 +100,8 @@ static char cw_letters[][7] = {".-.-.-", "-..-.",                      // ./
                               "-.-", ".-..", "--", "-.", "---",        // KLMNO
                               ".--.", "--.-", ".-.", "...", "-",       // PQRST
                               "..-", "...-", ".--", "-..-",            // UVWX
-                              "-.--", "--..", "E"                      // YZ
+                              "-.--", "--..", "", "", "", "",          // YZ[\]^
+                              "..--.-", "E"                            // _
                              };
 
 void setup() {
